@@ -1,0 +1,376 @@
+[
+  {
+    "id": "01_inspect_inputs",
+    "script": "scripts/01_inspect_inputs.py",
+    "role": "analysis",
+    "depends_on": [],
+    "source_cell": 1,
+    "source_lines": [
+      6,
+      408
+    ],
+    "sha256": "c76ca015d4443c4caae468a6030ed4ba96515b0ccff942366a2a8abd02fc2f2c"
+  },
+  {
+    "id": "02_prepare_regional_data",
+    "script": "scripts/02_prepare_regional_data.py",
+    "role": "analysis",
+    "depends_on": [
+      "01_inspect_inputs"
+    ],
+    "source_cell": 2,
+    "source_lines": [
+      411,
+      1311
+    ],
+    "sha256": "ae445a110f2076dfce9bce053fdecd221c7deff7635e4f4ba94885eff653c86b"
+  },
+  {
+    "id": "03_climatology_v2",
+    "script": "scripts/03_climatology_v2.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 29,
+    "source_lines": [
+      18381,
+      19660
+    ],
+    "sha256": "7f73b1f31be953de1c7a11f6c3e91ba429f9f3d143bcc87bdb19f99886538f91"
+  },
+  {
+    "id": "04_regional_trends",
+    "script": "scripts/04_regional_trends.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 5,
+    "source_lines": [
+      3136,
+      4036
+    ],
+    "sha256": "3ace37fd4546eceec1cef36e280186e4f705a8067be800c70a61e953b190e733"
+  },
+  {
+    "id": "05_carbonate_sensitivity_v2",
+    "script": "scripts/05_carbonate_sensitivity_v2.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 30,
+    "source_lines": [
+      19663,
+      21086
+    ],
+    "sha256": "8a6f459644d6490865eabfd2a0025218a2ab43bb4d3bf77ea053ddd34ee83712"
+  },
+  {
+    "id": "05_plot_contributions_v2",
+    "script": "scripts/05_plot_contributions_v2.py",
+    "role": "figure",
+    "depends_on": [
+      "05_carbonate_sensitivity_v2"
+    ],
+    "source_cell": 40,
+    "source_lines": [
+      26329,
+      26776
+    ],
+    "sha256": "96fd17d77d7f60c5597aa5fb7466ce6b130f42924f81b27cdeaaa3409443c609"
+  },
+  {
+    "id": "06_environmental_associations",
+    "script": "scripts/06_environmental_associations.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 9,
+    "source_lines": [
+      5241,
+      6054
+    ],
+    "sha256": "3cfcd2bee66bce85d52020f32c39bb3f1d570c2933bf0ba9983a7fb7c4aa4208"
+  },
+  {
+    "id": "07_train_evaluate_models",
+    "script": "scripts/07_train_evaluate_models.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 11,
+    "source_lines": [
+      6063,
+      7350
+    ],
+    "sha256": "98eca89484a0e3015110fd46c8684349c28d5308978c26bc1e7e129305118e22"
+  },
+  {
+    "id": "07b_prediction_diagnostics",
+    "script": "scripts/07b_prediction_diagnostics.py",
+    "role": "diagnostic",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 12,
+    "source_lines": [
+      7353,
+      7851
+    ],
+    "sha256": "a21d2b77a63f07c9d02082649e8538901e366d90156e66b38fdbd5833a7d1e39"
+  },
+  {
+    "id": "07_plot_predictions_v2",
+    "script": "scripts/07_plot_predictions_v2.py",
+    "role": "figure",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 31,
+    "source_lines": [
+      21089,
+      21624
+    ],
+    "sha256": "5aad51d20441faac9273d9f612919fc2c86b43e09db6e4e0c81833c97d773e9d"
+  },
+  {
+    "id": "08_shap_analysis",
+    "script": "scripts/08_shap_analysis.py",
+    "role": "analysis",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 14,
+    "source_lines": [
+      8183,
+      9129
+    ],
+    "sha256": "207486c8db2b32ab301fbe7079b6cf070f8265cca7da8469182770f955313e8c"
+  },
+  {
+    "id": "08b_dependence_plots",
+    "script": "scripts/08b_dependence_plots.py",
+    "role": "figure",
+    "depends_on": [
+      "08_shap_analysis"
+    ],
+    "source_cell": 17,
+    "source_lines": [
+      10620,
+      11371
+    ],
+    "sha256": "f231f2355f81b0c93d5212f5e99812c7c8a227908f3f3f16c3c9434c5018a242"
+  },
+  {
+    "id": "08_plot_shap_v2",
+    "script": "scripts/08_plot_shap_v2.py",
+    "role": "figure",
+    "depends_on": [
+      "08_shap_analysis"
+    ],
+    "source_cell": 32,
+    "source_lines": [
+      21627,
+      22632
+    ],
+    "sha256": "e9b29b2bcb053ca593a9841ac3af1dcabe8d548289aae56c218fa77fbb6c2dcc"
+  },
+  {
+    "id": "09_regional_forecasting",
+    "script": "scripts/09_regional_forecasting.py",
+    "role": "analysis",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 15,
+    "source_lines": [
+      9132,
+      9987
+    ],
+    "sha256": "0fad83889964cd8f16d605bf41e2b2ad76082d01ae536ca513d76522b79767fd"
+  },
+  {
+    "id": "09_plot_outlook_v2",
+    "script": "scripts/09_plot_outlook_v2.py",
+    "role": "figure",
+    "depends_on": [
+      "09_regional_forecasting"
+    ],
+    "source_cell": 35,
+    "source_lines": [
+      23521,
+      24385
+    ],
+    "sha256": "ade48206c946e34c0d4bd4d5b5ed33c6e68d054f47ac201ebe3c597e752aafe9"
+  },
+  {
+    "id": "09b_taylor_v2",
+    "script": "scripts/09b_taylor_v2.py",
+    "role": "figure",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 37,
+    "source_lines": [
+      24675,
+      25339
+    ],
+    "sha256": "f4bf73c1533f2f111741f687272d0c62bfed4f530a6601d171b8216f28b791ca"
+  },
+  {
+    "id": "09c_residual_violins_v2",
+    "script": "scripts/09c_residual_violins_v2.py",
+    "role": "figure",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 38,
+    "source_lines": [
+      25342,
+      25906
+    ],
+    "sha256": "32e38f800ad328cca778cd250a77ff6bddaaace441c7685db4d943843dd54868"
+  },
+  {
+    "id": "10_model_comparison",
+    "script": "scripts/10_model_comparison.py",
+    "role": "diagnostic",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 22,
+    "source_lines": [
+      13515,
+      14088
+    ],
+    "sha256": "49400e7ad8844a03d774520271ccd41880c672c8cc1618749da931b8bb02a64d"
+  },
+  {
+    "id": "10b_rank_agreement",
+    "script": "scripts/10b_rank_agreement.py",
+    "role": "optional",
+    "depends_on": [
+      "07_train_evaluate_models"
+    ],
+    "source_cell": 23,
+    "source_lines": [
+      14091,
+      14614
+    ],
+    "sha256": "73e494bfaa81d0241df553a0d09ea2dc1a25c7a114f7ea3821bd751990849f50"
+  },
+  {
+    "id": "11_correlation_heatmaps",
+    "script": "scripts/11_correlation_heatmaps.py",
+    "role": "optional",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 24,
+    "source_lines": [
+      14617,
+      15075
+    ],
+    "sha256": "2f74bfe6c1b9161050a1de6c7ec791faba9a809fb1c761db08ad8338eb77eb6f"
+  },
+  {
+    "id": "12_predictor_distributions",
+    "script": "scripts/12_predictor_distributions.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 25,
+    "source_lines": [
+      15078,
+      15708
+    ],
+    "sha256": "1062b0b65672873da20428028d13cbc221ffcf67d4f5f6ad180b831288073a3f"
+  },
+  {
+    "id": "13_spatial_trends",
+    "script": "scripts/13_spatial_trends.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 26,
+    "source_lines": [
+      15711,
+      16475
+    ],
+    "sha256": "e8b4b56b7ab2d71ae9069ded8237b540ae66bb372f0fe2958f11b36c08008c66"
+  },
+  {
+    "id": "14_spatial_correlations",
+    "script": "scripts/14_spatial_correlations.py",
+    "role": "analysis",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 27,
+    "source_lines": [
+      16478,
+      17231
+    ],
+    "sha256": "61766df426568d0b28068ff0e67e675607e2ce8dcf0ba3120627cc5db409ef10"
+  },
+  {
+    "id": "15_emergence_timescales",
+    "script": "scripts/15_emergence_timescales.py",
+    "role": "optional",
+    "depends_on": [
+      "02_prepare_regional_data"
+    ],
+    "source_cell": 28,
+    "source_lines": [
+      17234,
+      18378
+    ],
+    "sha256": "d69577a9b606437573d74fb3a8824fc68d5dde3836b9f2392034b48e95e55fa7"
+  },
+  {
+    "id": "15b_emergence_panel",
+    "script": "scripts/15b_emergence_panel.py",
+    "role": "optional",
+    "depends_on": [
+      "15_emergence_timescales"
+    ],
+    "source_cell": 39,
+    "source_lines": [
+      25909,
+      26326
+    ],
+    "sha256": "a5541fae1e16f213aa4dc4dceaf50593d095ef6ef8149149e7f7e0f707c428f1"
+  },
+  {
+    "id": "16_spatial_forecasting",
+    "script": "scripts/16_spatial_forecasting.py",
+    "role": "analysis",
+    "depends_on": [],
+    "source_cell": 41,
+    "source_lines": [
+      26779,
+      28197
+    ],
+    "sha256": "b41a0c0ea999d013ca4f98f7609f4a1a89b6a369f22792bbe4bcf3d6df6c1810"
+  },
+  {
+    "id": "16b_spatial_figures",
+    "script": "scripts/16b_spatial_figures.py",
+    "role": "figure",
+    "depends_on": [
+      "16_spatial_forecasting"
+    ],
+    "source_cell": 42,
+    "source_lines": [
+      28200,
+      29173
+    ],
+    "sha256": "98fb7646283437f7cd775b428a59d79e2e390af03c81d9f62105f1e4c1efb9eb"
+  }
+]

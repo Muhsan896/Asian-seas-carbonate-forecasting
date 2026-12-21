@@ -1,0 +1,39 @@
+# Local configuration and credentials
+config/config.local.json
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# Raw data, derived arrays and model/checkpoint caches
+/data/raw/*
+!/data/raw/README.md
+/data/processed/*
+!/data/processed/README.md
+/results/*
+!/results/README.md
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.npz
+*.npy
+**/Cache/
+**/Checkpoints/
+# Python, notebook and editor artefacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
